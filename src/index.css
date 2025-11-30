@@ -1,0 +1,135 @@
+
+
+/* Tailwind Base */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------
+   🌟 GLOBAL MODERN STYLING
+---------------------------*/
+
+/* Light & Dark Theme Base */
+:root {
+  --bg-light: #dedfe4;
+  --bg-dark: #0e0f11;
+  --text-light: #1c1c1c;
+  --text-dark: #eaeaea;
+
+  --card-light: #ffffff;
+  --card-dark: #1c1f24;
+
+  --border-light: #e5e7eb;
+  --border-dark: #2a2d33;
+
+  --primary: #2563eb;
+}
+
+/* Global Smooth Rendering */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Remove Vite default flex layout */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-light);
+  min-height: 100vh;
+}
+
+/* Dark Mode Auto */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+  }
+}
+
+/* -------------------------
+   🌟 Global Container Width
+---------------------------*/
+.container {
+  @apply max-w-6xl mx-auto px-4;
+}
+
+/* -------------------------
+   🌟 Modern Card Style
+---------------------------*/
+.card {
+  @apply bg-white dark:bg-[#1c1f24] shadow-md rounded-xl p-6 border border-gray-200 dark:border-gray-700;
+}
+
+/* -------------------------
+   🌟 Modern Input Styling
+---------------------------*/
+input,
+select,
+textarea {
+  @apply w-full px-4 py-2 rounded-lg border border-gray-300 
+    dark:border-gray-600 bg-white dark:bg-[#1a1c20] 
+    focus:ring-2 focus:ring-blue-500 outline-none transition;
+}
+
+/* -------------------------
+   🌟 Modern Button Style
+---------------------------*/
+button {
+  @apply px-4 py-2 rounded-lg bg-blue-600 text-white font-medium 
+    hover:bg-blue-700 transition disabled:opacity-50;
+}
+
+/* -------------------------
+   🌟 Scrollbar Style
+---------------------------*/
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #b2b2b2;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #919191;
+}
+
+/* -------------------------
+   🌟 Anchor Styling
+---------------------------*/
+a {
+  @apply text-blue-600 hover:text-blue-700 transition font-medium;
+}
+
+/* -------------------------
+   🌟 Headings
+---------------------------*/
+h1, h2, h3, h4 {
+  @apply font-semibold tracking-tight;
+}
+
+/* -------------------------
+   🌟 Smooth Fade Animations
+---------------------------*/
+.fade-in {
+  animation: fadeIn .4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ @media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+} 
